@@ -5,11 +5,11 @@ import imutils
 import dlib
 import cv2
 
-# Initialize mixer
+
 mixer.init()
 mixer.music.load("music.wav")
 
-# ---------- EAR FUNCTION ----------
+
 def eye_aspect_ratio(eye):
     A = distance.euclidean(eye[1], eye[5])
     B = distance.euclidean(eye[2], eye[4])
@@ -17,7 +17,7 @@ def eye_aspect_ratio(eye):
     ear = (A + B) / (2.0 * C)
     return ear
 
-# ---------- MAR FUNCTION ----------
+
 def mouth_aspect_ratio(mouth):
     A = distance.euclidean(mouth[2], mouth[10])  # vertical
     B = distance.euclidean(mouth[4], mouth[8])   # vertical
@@ -25,14 +25,14 @@ def mouth_aspect_ratio(mouth):
     mar = (A + B) / (2.0 * C)
     return mar
 
-# Thresholds
+
 EYE_THRESH = 0.25
 EYE_FRAME_CHECK = 20
 
-MOUTH_THRESH = 0.70     # yawning threshold
+MOUTH_THRESH = 0.70     
 MOUTH_FRAME_CHECK = 15
 
-# Dlib setup
+
 detect = dlib.get_frontal_face_detector()
 predict = dlib.shape_predictor("models/shape_predictor_68_face_landmarks.dat")
 
@@ -66,12 +66,12 @@ while True:
 
         mar = mouth_aspect_ratio(mouth)
 
-        # Draw contours
+    
         cv2.drawContours(frame, [cv2.convexHull(leftEye)], -1, (0, 255, 0), 1)
         cv2.drawContours(frame, [cv2.convexHull(rightEye)], -1, (0, 255, 0), 1)
         cv2.drawContours(frame, [cv2.convexHull(mouth)], -1, (255, 0, 0), 1)
 
-        # -------- EYE ALERT --------
+        
         if ear < EYE_THRESH:
             eye_flag += 1
             if eye_flag >= EYE_FRAME_CHECK:
@@ -81,7 +81,7 @@ while True:
         else:
             eye_flag = 0
 
-        # -------- YAWN ALERT --------
+        
         if mar > MOUTH_THRESH:
             mouth_flag += 1
             if mouth_flag >= MOUTH_FRAME_CHECK:
